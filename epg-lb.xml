@@ -3,36 +3,26 @@
   <channel id="AlJadeed.lb"><display-name>Al Jadeed</display-name></channel>
   <channel id="SAT7Arabic.us"><display-name>SAT-7 Arabic</display-name></channel>
   <channel id="MTVLebanon.lb"><display-name>MTV Lebanon</display-name></channel>
-  <programme start="20261204073000 +0200" stop="20261204080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
-  <programme start="20261204080000 +0200" stop="20261204090000 +0200" channel="AlJadeed.lb"><title>Hona Beirut</title></programme>
-  <programme start="20261204103000 +0200" stop="20261204104000 +0200" channel="AlJadeed.lb"><title>News Brief 05:30 PM</title></programme>
-  <programme start="20261204115000 +0200" stop="20261204124000 +0200" channel="AlJadeed.lb"><title>A Second Chance</title></programme>
-  <programme start="20261204124500 +0200" stop="20261204133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
-  <programme start="20261204134000 +0200" stop="20261204143000 +0200" channel="AlJadeed.lb"><title>The Fifth Shadow</title></programme>
-  <programme start="20261204143000 +0200" stop="20261204163000 +0200" channel="AlJadeed.lb"><title>Ala Add El Hobb</title></programme>
-  <programme start="20261204163000 +0200" stop="20261204165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
-  <programme start="20261205073000 +0200" stop="20261205080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
-  <programme start="20261205000000 +0200" stop="20261205002500 +0200" channel="AlJadeed.lb"><title>Ghofran</title></programme>
-  <programme start="20261205002500 +0200" stop="20261205003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
   <programme start="20261205003000 +0200" stop="20261205013000 +0200" channel="AlJadeed.lb"><title>Morning News Bulletin</title></programme>
   <programme start="20261205013000 +0200" stop="20261205033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
   <programme start="20261205033000 +0200" stop="20261205034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
   <programme start="20261205040000 +0200" stop="20261205050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261205050000 +0200" stop="20261205051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
   <programme start="20261205060000 +0200" stop="20261205073000 +0200" channel="AlJadeed.lb"><title>A Second Chance</title></programme>
+  <programme start="20261205073000 +0200" stop="20261205080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
   <programme start="20261205080000 +0200" stop="20261205090000 +0200" channel="AlJadeed.lb"><title>Hona Beirut</title></programme>
   <programme start="20261205103000 +0200" stop="20261205104000 +0200" channel="AlJadeed.lb"><title>News Brief 05:30 PM</title></programme>
   <programme start="20261205115000 +0200" stop="20261205124000 +0200" channel="AlJadeed.lb"><title>A Second Chance</title></programme>
   <programme start="20261205124500 +0200" stop="20261205133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
   <programme start="20261205153000 +0200" stop="20261205163000 +0200" channel="AlJadeed.lb"><title>Hekayati Ana</title></programme>
   <programme start="20261205163000 +0200" stop="20261205165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
-  <programme start="20261206073000 +0200" stop="20261206080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
-  <programme start="20261206002500 +0200" stop="20261206003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
   <programme start="20261206003000 +0200" stop="20261206013000 +0200" channel="AlJadeed.lb"><title>Morning News Bulletin</title></programme>
+  <programme start="20261206002500 +0200" stop="20261206003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
   <programme start="20261206013000 +0200" stop="20261206033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
   <programme start="20261206033000 +0200" stop="20261206034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
   <programme start="20261206040000 +0200" stop="20261206050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261206050000 +0200" stop="20261206051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
+  <programme start="20261206073000 +0200" stop="20261206080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
   <programme start="20261206080000 +0200" stop="20261206090000 +0200" channel="AlJadeed.lb"><title>Hona Beirut</title></programme>
   <programme start="20261206103000 +0200" stop="20261206104000 +0200" channel="AlJadeed.lb"><title>News Brief 05:30 PM</title></programme>
   <programme start="20261206105000 +0200" stop="20261206115000 +0200" channel="AlJadeed.lb"><title>Beit Al Shaaer</title></programme>
@@ -40,45 +30,23 @@
   <programme start="20261206124500 +0200" stop="20261206133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
   <programme start="20261206143000 +0200" stop="20261206163000 +0200" channel="AlJadeed.lb"><title>W Halla’ Shu?</title></programme>
   <programme start="20261206163000 +0200" stop="20261206165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
-  <programme start="20261204230500 +0200" stop="20261205010000 +0200" channel="SAT7Arabic.us"><title>Case For Christ</title></programme>
-  <programme start="20261204010000 +0200" stop="20261204011500 +0200" channel="SAT7Arabic.us"><title>رسائل بولس</title></programme>
-  <programme start="20261204011500 +0200" stop="20261204031500 +0200" channel="SAT7Arabic.us"><title>نسيج</title></programme>
-  <programme start="20261204031500 +0200" stop="20261204040000 +0200" channel="SAT7Arabic.us"><title>المختارون</title></programme>
-  <programme start="20261204040000 +0200" stop="20261204041500 +0200" channel="SAT7Arabic.us"><title>و أنتم من تقولون أنى أنا؟</title></programme>
-  <programme start="20261204041500 +0200" stop="20261204042500 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
-  <programme start="20261204042500 +0200" stop="20261204044000 +0200" channel="SAT7Arabic.us"><title>قصة حب</title></programme>
-  <programme start="20261204044000 +0200" stop="20261204045500 +0200" channel="SAT7Arabic.us"><title>غريب في الأرض</title></programme>
-  <programme start="20261204050000 +0200" stop="20261204051500 +0200" channel="SAT7Arabic.us"><title>أساسيات الكتاب المقدس (يوحنا الاولى)</title></programme>
-  <programme start="20261204051500 +0200" stop="20261204054500 +0200" channel="SAT7Arabic.us"><title>كما في السماء</title></programme>
-  <programme start="20261204054500 +0200" stop="20261204060000 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
-  <programme start="20261204060000 +0200" stop="20261204064500 +0200" channel="SAT7Arabic.us"><title>عظة الميتروبوليتان إلياس عودة</title></programme>
-  <programme start="20261204064500 +0200" stop="20261204070000 +0200" channel="SAT7Arabic.us"><title>النصف الآخر</title></programme>
-  <programme start="20261204070000 +0200" stop="20261204083000 +0200" channel="SAT7Arabic.us"><title>صباح الخير من بيروت</title></programme>
-  <programme start="20261204083000 +0200" stop="20261204084500 +0200" channel="SAT7Arabic.us"><title>Dot Conner Webtective</title></programme>
-  <programme start="20261204084500 +0200" stop="20261204090000 +0200" channel="SAT7Arabic.us"><title>مع الدكتور القس أندريه زكي</title></programme>
-  <programme start="20261204090000 +0200" stop="20261204110000 +0200" channel="SAT7Arabic.us"><title>الاجتماع الأسبوعي من كنيسة قصر الدوبارة</title></programme>
-  <programme start="20261204110000 +0200" stop="20261204113000 +0200" channel="SAT7Arabic.us"><title>جذور</title></programme>
-  <programme start="20261204113000 +0200" stop="20261204115000 +0200" channel="SAT7Arabic.us"><title>لالة مولاتي</title></programme>
-  <programme start="20261204115000 +0200" stop="20261204120500 +0200" channel="SAT7Arabic.us"><title>إشكون انا؟</title></programme>
-  <programme start="20261204120500 +0200" stop="20261204123000 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
-  <programme start="20261204123000 +0200" stop="20261204130000 +0200" channel="SAT7Arabic.us"><title>أنعش قلوبنا</title></programme>
-  <programme start="20261204130000 +0200" stop="20261204135000 +0200" channel="SAT7Arabic.us"><title>سلسلة الصخرة الوثائقية</title></programme>
-  <programme start="20261204135000 +0200" stop="20261204141500 +0200" channel="SAT7Arabic.us"><title>شباب 2 شباب</title></programme>
-  <programme start="20261204141500 +0200" stop="20261204143000 +0200" channel="SAT7Arabic.us"><title>و أنتم من تقولون أنى أنا؟</title></programme>
-  <programme start="20261204143000 +0200" stop="20261204162500 +0200" channel="SAT7Arabic.us"><title>Saint Barbara</title></programme>
-  <programme start="20261204162500 +0200" stop="20261204164000 +0200" channel="SAT7Arabic.us"><title>أساسيات الكتاب المقدس (يوحنا الاولى)</title></programme>
-  <programme start="20261204164000 +0200" stop="20261204174500 +0200" channel="SAT7Arabic.us"><title>مش وحدك</title></programme>
-  <programme start="20261204174500 +0200" stop="20261204180000 +0200" channel="SAT7Arabic.us"><title>أركيوس</title></programme>
-  <programme start="20261204180000 +0200" stop="20261204183000 +0200" channel="SAT7Arabic.us"><title>إنسان عادي</title></programme>
-  <programme start="20261204183000 +0200" stop="20261204191000 +0200" channel="SAT7Arabic.us"><title>ليكن لنا حياة</title></programme>
-  <programme start="20261204191000 +0200" stop="20261204200000 +0200" channel="SAT7Arabic.us"><title>سلسلة الصخرة الوثائقية</title></programme>
-  <programme start="20261204200000 +0200" stop="20261204210000 +0200" channel="SAT7Arabic.us"><title>المختارون</title></programme>
-  <programme start="20261204210000 +0200" stop="20261204213000 +0200" channel="SAT7Arabic.us"><title>جذور</title></programme>
-  <programme start="20261204213000 +0200" stop="20261204215000 +0200" channel="SAT7Arabic.us"><title>لالة مولاتي</title></programme>
-  <programme start="20261204215000 +0200" stop="20261204220500 +0200" channel="SAT7Arabic.us"><title>إشكون انا؟</title></programme>
-  <programme start="20261204220500 +0200" stop="20261204221500 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
-  <programme start="20261204221500 +0200" stop="20261204230000 +0200" channel="SAT7Arabic.us"><title>رجل الجليل</title></programme>
-  <programme start="20261204230000 +0200" stop="20261205010000 +0200" channel="SAT7Arabic.us"><title>Saint Barbara</title></programme>
+  <programme start="20261207003000 +0200" stop="20261207013000 +0200" channel="AlJadeed.lb"><title>Morning News Bulletin</title></programme>
+  <programme start="20261207000000 +0200" stop="20261207002500 +0200" channel="AlJadeed.lb"><title>Ghofran</title></programme>
+  <programme start="20261207002500 +0200" stop="20261207003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
+  <programme start="20261207013000 +0200" stop="20261207033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
+  <programme start="20261207033000 +0200" stop="20261207034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
+  <programme start="20261207040000 +0200" stop="20261207050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
+  <programme start="20261207050000 +0200" stop="20261207051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
+  <programme start="20261207060000 +0200" stop="20261207073000 +0200" channel="AlJadeed.lb"><title>A Second Chance</title></programme>
+  <programme start="20261207073000 +0200" stop="20261207080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
+  <programme start="20261207080000 +0200" stop="20261207090000 +0200" channel="AlJadeed.lb"><title>Hona Beirut</title></programme>
+  <programme start="20261207090000 +0200" stop="20261207113000 +0200" channel="AlJadeed.lb"><title>W Halla’ Shu?</title></programme>
+  <programme start="20261207103000 +0200" stop="20261207104000 +0200" channel="AlJadeed.lb"><title>News Brief 05:30 PM</title></programme>
+  <programme start="20261207115000 +0200" stop="20261207124000 +0200" channel="AlJadeed.lb"><title>A Second Chance</title></programme>
+  <programme start="20261207124500 +0200" stop="20261207133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
+  <programme start="20261207134000 +0200" stop="20261207143000 +0200" channel="AlJadeed.lb"><title>Qate'e Wareed</title></programme>
+  <programme start="20261207134500 +0200" stop="20261207143000 +0200" channel="AlJadeed.lb"><title>Mesh Mohem El Essem</title></programme>
+  <programme start="20261207163000 +0200" stop="20261207165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
   <programme start="20261205230000 +0200" stop="20261206010000 +0200" channel="SAT7Arabic.us"><title>Saint Barbara</title></programme>
   <programme start="20261205010000 +0200" stop="20261205023500 +0200" channel="SAT7Arabic.us"><title>ازاى تتعاش</title></programme>
   <programme start="20261205023500 +0200" stop="20261205030000 +0200" channel="SAT7Arabic.us"><title>أركيوس</title></programme>
@@ -87,7 +55,6 @@
   <programme start="20261205040000 +0200" stop="20261205041500 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
   <programme start="20261205041500 +0200" stop="20261205043000 +0200" channel="SAT7Arabic.us"><title>قصة حب</title></programme>
   <programme start="20261205043000 +0200" stop="20261205044500 +0200" channel="SAT7Arabic.us"><title>غريب في الأرض</title></programme>
-  <programme start="20261205044500 +0200" stop="20261205050000 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
   <programme start="20261205050000 +0200" stop="20261205051500 +0200" channel="SAT7Arabic.us"><title>أساسيات الكتاب المقدس (يوحنا الاولى)</title></programme>
   <programme start="20261205051500 +0200" stop="20261205054500 +0200" channel="SAT7Arabic.us"><title>كما في السماء</title></programme>
   <programme start="20261205054500 +0200" stop="20261205060000 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
@@ -148,9 +115,46 @@
   <programme start="20261206220000 +0200" stop="20261206221500 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
   <programme start="20261206221500 +0200" stop="20261206230000 +0200" channel="SAT7Arabic.us"><title>ازيك عامل إيه؟</title></programme>
   <programme start="20261206230000 +0200" stop="20261207003000 +0200" channel="SAT7Arabic.us"><title>An Unlikely Angel</title></programme>
-  <programme start="20261204061500 +0200" stop="20261204070000 +0200" channel="MTVLebanon.lb"><title>برنامج</title></programme>
-  <programme start="20261204070000 +0200" stop="20261204080000 +0200" channel="MTVLebanon.lb"><title>أخبار</title></programme>
-  <programme start="20261204080000 +0200" stop="20261204091500 +0200" channel="MTVLebanon.lb"><title>برنامج بيروت اليوم</title></programme>
+  <programme start="20261207230000 +0200" stop="20261208003000 +0200" channel="SAT7Arabic.us"><title>An Unlikely Angel</title></programme>
+  <programme start="20261207003000 +0200" stop="20261207010000 +0200" channel="SAT7Arabic.us"><title>اسمي هنا</title></programme>
+  <programme start="20261207010000 +0200" stop="20261207023000 +0200" channel="SAT7Arabic.us"><title>صباح الخير من بيروت</title></programme>
+  <programme start="20261207023000 +0200" stop="20261207025000 +0200" channel="SAT7Arabic.us"><title>خطوط عريضة</title></programme>
+  <programme start="20261207025000 +0200" stop="20261207030500 +0200" channel="SAT7Arabic.us"><title>بودكاست شو بتقول؟</title></programme>
+  <programme start="20261207030500 +0200" stop="20261207034500 +0200" channel="SAT7Arabic.us"><title>بنوك مثل غروس الزيتون</title></programme>
+  <programme start="20261207034500 +0200" stop="20261207040000 +0200" channel="SAT7Arabic.us"><title>و أنتم من تقولون أنى أنا؟</title></programme>
+  <programme start="20261207040000 +0200" stop="20261207041500 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
+  <programme start="20261207041500 +0200" stop="20261207043000 +0200" channel="SAT7Arabic.us"><title>قصة حب</title></programme>
+  <programme start="20261207043000 +0200" stop="20261207044500 +0200" channel="SAT7Arabic.us"><title>غريب في الأرض</title></programme>
+  <programme start="20261207044500 +0200" stop="20261207050000 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
+  <programme start="20261207050000 +0200" stop="20261207051500 +0200" channel="SAT7Arabic.us"><title>أساسيات الكتاب المقدس (يوحنا الاولى)</title></programme>
+  <programme start="20261207051500 +0200" stop="20261207054500 +0200" channel="SAT7Arabic.us"><title>كما في السماء</title></programme>
+  <programme start="20261207054500 +0200" stop="20261207060000 +0200" channel="SAT7Arabic.us"><title>انجيل متى</title></programme>
+  <programme start="20261207060000 +0200" stop="20261207063000 +0200" channel="SAT7Arabic.us"><title>بنوك مثل غروس الزيتون</title></programme>
+  <programme start="20261207063000 +0200" stop="20261207070000 +0200" channel="SAT7Arabic.us"><title>إنسان عادي</title></programme>
+  <programme start="20261207070000 +0200" stop="20261207080000 +0200" channel="SAT7Arabic.us"><title>خارج النص</title></programme>
+  <programme start="20261207080000 +0200" stop="20261207083000 +0200" channel="SAT7Arabic.us"><title>خطوط عريضة</title></programme>
+  <programme start="20261207083000 +0200" stop="20261207093000 +0200" channel="SAT7Arabic.us"><title>المختارون</title></programme>
+  <programme start="20261207093000 +0200" stop="20261207095000 +0200" channel="SAT7Arabic.us"><title>شباب 2 شباب</title></programme>
+  <programme start="20261207095000 +0200" stop="20261207102500 +0200" channel="SAT7Arabic.us"><title>نور لقلبك</title></programme>
+  <programme start="20261207102500 +0200" stop="20261207110000 +0200" channel="SAT7Arabic.us"><title>لماذا الميلاد المجيد؟</title></programme>
+  <programme start="20261207110000 +0200" stop="20261207120000 +0200" channel="SAT7Arabic.us"><title>كنيستي</title></programme>
+  <programme start="20261207120000 +0200" stop="20261207121500 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
+  <programme start="20261207121500 +0200" stop="20261207123000 +0200" channel="SAT7Arabic.us"><title>رسائل بولس</title></programme>
+  <programme start="20261207123000 +0200" stop="20261207130000 +0200" channel="SAT7Arabic.us"><title>أنعش قلوبنا</title></programme>
+  <programme start="20261207130000 +0200" stop="20261207135000 +0200" channel="SAT7Arabic.us"><title>خارج النص</title></programme>
+  <programme start="20261207135000 +0200" stop="20261207141500 +0200" channel="SAT7Arabic.us"><title>Dot Conner Webtective</title></programme>
+  <programme start="20261207141500 +0200" stop="20261207143000 +0200" channel="SAT7Arabic.us"><title>و أنتم من تقولون أنى أنا؟</title></programme>
+  <programme start="20261207143000 +0200" stop="20261207161500 +0200" channel="SAT7Arabic.us"><title>Trading Christmas</title></programme>
+  <programme start="20261207161500 +0200" stop="20261207163000 +0200" channel="SAT7Arabic.us"><title>أساسيات الكتاب المقدس (يوحنا الاولى)</title></programme>
+  <programme start="20261207163000 +0200" stop="20261207170000 +0200" channel="SAT7Arabic.us"><title>نور لقلبك</title></programme>
+  <programme start="20261207170000 +0200" stop="20261207190000 +0200" channel="SAT7Arabic.us"><title>اجتماع الحرية</title></programme>
+  <programme start="20261207190000 +0200" stop="20261207194000 +0200" channel="SAT7Arabic.us"><title>ازيك عامل إيه؟</title></programme>
+  <programme start="20261207194000 +0200" stop="20261207200000 +0200" channel="SAT7Arabic.us"><title>شباب 2 شباب</title></programme>
+  <programme start="20261207200000 +0200" stop="20261207210000 +0200" channel="SAT7Arabic.us"><title>المختارون</title></programme>
+  <programme start="20261207210000 +0200" stop="20261207220000 +0200" channel="SAT7Arabic.us"><title>كنيستي</title></programme>
+  <programme start="20261207220000 +0200" stop="20261207221500 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
+  <programme start="20261207221500 +0200" stop="20261207231500 +0200" channel="SAT7Arabic.us"><title>المحبة فعالة</title></programme>
+  <programme start="20261207231500 +0200" stop="20261208004500 +0200" channel="SAT7Arabic.us"><title>Trading Christmas</title></programme>
   <programme start="20261205003000 +0200" stop="20261205010000 +0200" channel="MTVLebanon.lb"><title>أخبار</title></programme>
   <programme start="20261205011000 +0200" stop="20261205013500 +0200" channel="MTVLebanon.lb"><title>فقرة غنائية</title></programme>
   <programme start="20261205013500 +0200" stop="20261205020000 +0200" channel="MTVLebanon.lb"><title>برنامج ALIVE</title></programme>
