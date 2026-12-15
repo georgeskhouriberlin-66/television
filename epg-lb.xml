@@ -3,8 +3,6 @@
   <channel id="AlJadeed.lb"><display-name>Al Jadeed</display-name></channel>
   <channel id="SAT7Arabic.us"><display-name>SAT-7 Arabic</display-name></channel>
   <channel id="MTVLebanon.lb"><display-name>MTV Lebanon</display-name></channel>
-  <programme start="20261215013000 +0200" stop="20261215033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
-  <programme start="20261215033000 +0200" stop="20261215034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
   <programme start="20261215040000 +0200" stop="20261215050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261215050000 +0200" stop="20261215051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
   <programme start="20261215063000 +0200" stop="20261215073000 +0200" channel="AlJadeed.lb"><title>Al wajhal akhar</title></programme>
@@ -15,12 +13,12 @@
   <programme start="20261215124500 +0200" stop="20261215133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
   <programme start="20261215134500 +0200" stop="20261215143000 +0200" channel="AlJadeed.lb"><title>Mesh Mohem El Essem</title></programme>
   <programme start="20261215163000 +0200" stop="20261215165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
-  <programme start="20261216013000 +0200" stop="20261216033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
+  <programme start="20261216040000 +0200" stop="20261216050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261216000000 +0200" stop="20261216002500 +0200" channel="AlJadeed.lb"><title>Ghofran</title></programme>
   <programme start="20261216002500 +0200" stop="20261216003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
   <programme start="20261216003000 +0200" stop="20261216013000 +0200" channel="AlJadeed.lb"><title>Morning News Bulletin</title></programme>
+  <programme start="20261216013000 +0200" stop="20261216033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
   <programme start="20261216033000 +0200" stop="20261216034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
-  <programme start="20261216040000 +0200" stop="20261216050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261216050000 +0200" stop="20261216051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
   <programme start="20261216063000 +0200" stop="20261216073000 +0200" channel="AlJadeed.lb"><title>Al wajhal akhar</title></programme>
   <programme start="20261216073000 +0200" stop="20261216080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
@@ -30,12 +28,12 @@
   <programme start="20261216124500 +0200" stop="20261216133000 +0200" channel="AlJadeed.lb"><title>Evening News Bulletin</title></programme>
   <programme start="20261216134500 +0200" stop="20261216143000 +0200" channel="AlJadeed.lb"><title>Mesh Mohem El Essem</title></programme>
   <programme start="20261216163000 +0200" stop="20261216165900 +0200" channel="AlJadeed.lb"><title>Nightly News Bulletin</title></programme>
-  <programme start="20261217013000 +0200" stop="20261217033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
+  <programme start="20261217040000 +0200" stop="20261217050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261217000000 +0200" stop="20261217002500 +0200" channel="AlJadeed.lb"><title>Ghofran</title></programme>
   <programme start="20261217002500 +0200" stop="20261217003000 +0200" channel="AlJadeed.lb"><title>Soura W Naghmeh Men Lebnen</title></programme>
   <programme start="20261217003000 +0200" stop="20261217013000 +0200" channel="AlJadeed.lb"><title>Morning News Bulletin</title></programme>
+  <programme start="20261217013000 +0200" stop="20261217033000 +0200" channel="AlJadeed.lb"><title>Morning Show</title></programme>
   <programme start="20261217033000 +0200" stop="20261217034000 +0200" channel="AlJadeed.lb"><title>News Brief 10:30 AM</title></programme>
-  <programme start="20261217040000 +0200" stop="20261217050000 +0200" channel="AlJadeed.lb"><title>Al Hadath</title></programme>
   <programme start="20261217050000 +0200" stop="20261217051000 +0200" channel="AlJadeed.lb"><title>12:00 PM News Brief</title></programme>
   <programme start="20261217063000 +0200" stop="20261217073000 +0200" channel="AlJadeed.lb"><title>Al wajhal akhar</title></programme>
   <programme start="20261217073000 +0200" stop="20261217080000 +0200" channel="AlJadeed.lb"><title>Midday News Bulletin</title></programme>
@@ -165,8 +163,6 @@
   <programme start="20261217220500 +0200" stop="20261217222000 +0200" channel="SAT7Arabic.us"><title>انجيل متى، باللهجة المغربية</title></programme>
   <programme start="20261217222000 +0200" stop="20261217230500 +0200" channel="SAT7Arabic.us"><title>خارج النص</title></programme>
   <programme start="20261217230500 +0200" stop="20261218005000 +0200" channel="SAT7Arabic.us"><title>Surrendered</title></programme>
-  <programme start="20261215022500 +0200" stop="20261215030000 +0200" channel="MTVLebanon.lb"><title>فترة دينية</title></programme>
-  <programme start="20261215030000 +0200" stop="20261215033000 +0200" channel="MTVLebanon.lb"><title>برنامج</title></programme>
   <programme start="20261215033000 +0200" stop="20261215040000 +0200" channel="MTVLebanon.lb"><title>أخبار</title></programme>
   <programme start="20261215040000 +0200" stop="20261215050000 +0200" channel="MTVLebanon.lb"><title>برنامج</title></programme>
   <programme start="20261215050000 +0200" stop="20261215060000 +0200" channel="MTVLebanon.lb"><title>برنامج</title></programme>
