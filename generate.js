@@ -24,14 +24,14 @@ const CONFIG = {
     // 'free-tv': 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
   },
   playlists: {
-    gulf: { output: 'gulf.m3u', combine: ['ae','qa','jo'], epg: ['AE','QA','JO'], style: 'Category' },
-    usa: { output: 'usa.m3u', combine: ['us'], epg: ['US'], style: 'Category' },
-    eastblock: { output: 'eastblock.m3u', combine: ['ru','ua'], epg: ['RU','UA'], style: 'Category' },
-    germany: { output: 'germany.m3u', combine: ['de'], epg: ['DE'], style: 'Category' },
-    libanon: { output: 'libanon.m3u', combine: ['lb'], extra: 'libanon.extra.m3u', block: 'libanon.block.m3u', epg: ['LB'], style: 'Category' },
+    gulf: { output: 'gulf.m3u', combine: ['ae','qa','jo'], style: 'Category' },
+    usa: { output: 'usa.m3u', combine: ['us'], style: 'Category' },
+    eastblock: { output: 'eastblock.m3u', combine: ['ru','ua'], style: 'Category' },
+    germany: { output: 'germany.m3u', combine: ['de'], style: 'Category' },
+    libanon: { output: 'libanon.m3u', combine: ['lb'], extra: 'libanon.extra.m3u', block: 'libanon.block.m3u', style: 'Category' },
   },
   /* DISABLED — zum Reaktivieren einfach in playlists oben einfügen:
-  'free-world': { output: 'free-world.m3u', combine: ['free-tv'], epg: [], style: 'Category' },
+  'free-world': { output: 'free-world.m3u', combine: ['free-tv'], style: 'Category' },
   */
 };
 
@@ -78,17 +78,8 @@ function parseM3U(content, sourceKey) {
   return channels;
 }
 
-const EPG_URL_OVERRIDE = {
-  // Eigene EPG-Dateien (EPG-Eigenbau) statt toter Per-Country-Files
-  LB: 'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/epg-lb.xml',
-};
-function formatM3U(channels, epgCountries, style) {
-  const epgUrls = epgCountries.map(c => EPG_URL_OVERRIDE[c] || `https://epg.pw/xmltv/epg_${c}.xml.gz`);
-  let output = '#EXTM3U';
-  if (epgUrls.length > 0) {
-    output += ' url-tvg="' + epgUrls.join('" url-tvg="') + '"';
-  }
-  output += '\n';
+function formatM3U(channels, style) {
+  let output = '#EXTM3U\n';
 
   for (const ch of channels) {
     const groupTitle = style.replace('Country', COUNTRY_NAMES[ch.source] || ch.source).replace('Category', ch.group || 'General');
@@ -364,7 +355,7 @@ async function main() {
     }
 
     // Format
-    const m3u = formatM3U(channels, cfg.epg, cfg.style);
+    const m3u = formatM3U(channels, cfg.style);
     fs.writeFileSync(path.join(outputDir, cfg.output), m3u, 'utf-8');
 
     // Validate

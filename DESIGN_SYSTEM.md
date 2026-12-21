@@ -25,7 +25,7 @@
 | Text | | | |
 | **Primary** | `#FFFFFF` | `--txt` | Überschriften, Kachel-Namen (fokussiert: invertiert schwarz) |
 | **Secondary** | `#A0B8D0` | `--txt2` | Fließtext, Load-Text |
-| **Muted** | `#3A5070` | `--txt3` | EPG-Zeile, Kategorien, Metadaten |
+| **Muted** | `#3A5070` | `--txt3` | Kategorien, Metadaten |
 
 > ⚠️ **Abweichung von alter Spec:** Früheres "Theater/Cinema Dark" (`#0F0F23`-Bg, Gold `#CA8A04`, Inter) ist **verworfen**. Maßgeblich ist obige Palette.
 
@@ -142,7 +142,7 @@ object Motion {
 
 ### 1.6 Typography
 
-> Web: `--f:'Outfit',sans-serif` (UI), `--fc:'Cinzel',serif` (Brand/Display), `--fm:'DM Mono',monospace` (Nummern, EPG, Kategorien, Zeitcodes).
+> Web: `--f:'Outfit',sans-serif` (UI), `--fc:'Cinzel',serif` (Brand/Display), `--fm:'DM Mono',monospace` (Nummern, Kategorien, Zeitcodes).
 
 | Rolle | Font | Weight | Size | Zeilenhöhe |
 |-------|------|--------|------|------------|
@@ -155,7 +155,6 @@ object Motion {
 | **Body S** | Outfit | 400 (Regular) | 14dp | 1.5 |
 | **Kanal-Nummer** | DM Mono | 800 (ExtraBold) | 22dp | 1.0 |
 | **Kanal-Nummer (fokussiert)** | DM Mono | 900 (Black) | 36dp | 1.0 |
-| **EPG-Zeile** | DM Mono | 400 (Regular) | 12dp | 1.4 |
 | **Kategorie-Pill / Label** | DM Mono | 400 (Regular) | 12dp | 1.3 |
 
 > Kanal-Nummern sind **bewusst groß/kräftig** (22dp/800, fokussiert 36dp/900) für
@@ -318,7 +317,6 @@ Modifier
 ┌──────────────────────────┐  ← far: 58dp hoch / near: 160dp hoch (Fokus vergrößert)
 │  [Logo 46×33dp]          │
 │  Sender-Name  16dp/700   │  ← Outfit Bold; far: 13dp rgba(255,255,255,.5)
-│  EPG-Zeile    12dp mono  │  ← DM Mono, muted; nur near
 │  [Nummer] 22dp/800 mono  │  ← oben rechts, DM Mono ExtraBold
 └──────────────────────────┘
 ```
@@ -331,7 +329,7 @@ Modifier
 - Logo: 56×42dp
 - Animation: Snap-In `scale(.92)→1` in 350ms Overshoot; Content-Slide `translateY(24px)`
 
-**Nicht-fokussiert (`.ci.far`):** 58dp hoch, Name 13dp `rgba(255,255,255,.5)`, kein EPG, Nummer gedimmt.
+**Nicht-fokussiert (`.ci.far`):** 58dp hoch, Name 13dp `rgba(255,255,255,.5)`, Nummer gedimmt.
 
 ---
 

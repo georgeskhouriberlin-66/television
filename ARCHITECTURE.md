@@ -52,9 +52,9 @@ PhoeniziaTV/
 │   │   │   │   └── util/         # Focus, Insets, Extensions
 │   │   │   ├── player/           # ExoPlayer Wrapper, MediaSession
 │   │   │   ├── data/
-│   │   │   │   ├── repository/   # ChannelRepository, EPGRepository
+│   │   │   │   ├── repository/   # ChannelRepository
 │   │   │   │   ├── source/       # ApiService, Database, Prefs
-│   │   │   │   └── model/        # Data Classes (Channel, Program, etc.)
+│   │   │   │   └── model/        # Data Classes (Channel, etc.)
 │   │   │   └── util/             # Extensions, Constants
 │   │   ├── res/
 │   │   │   ├── values/           # Colors, Dimens, Strings, Themes
@@ -216,9 +216,6 @@ Repository (Interface)
     │       ├─── ApiSource (Retrofit + Moshi)
     │       ├─── CacheSource (Room / DataStore)
     │       └─── OfflineSource (Local JSON / M3U Parser)
-    │
-    ├─── EpgRepository
-    │       └─── ApiSource + Cache
     │
     └─── SettingsRepository
             └─── DataStore (Preferences)

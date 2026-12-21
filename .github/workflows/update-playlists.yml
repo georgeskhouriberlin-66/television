@@ -49,57 +49,6 @@ jobs:
           done
           if [ "$pushed" = "0" ]; then echo "Push nach 3 Versuchen fehlgeschlagen"; exit 1; fi
 
-  epg:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Generate EPG
-        id: epg
-        run: node epg-generate.js
-
-      - name: Commit EPG
-        if: steps.epg.outcome == 'success'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
-          git add epg-lb.xml
-          if git diff --quiet && git diff --staged --quiet; then
-            echo "No EPG changes"
-            exit 0
-          fi
-          git commit -m "chore: update EPG [skip ci]"
-          git pull --rebase origin main
-          pushed=0
-          for i in 1 2 3; do
-            if git push; then pushed=1; break; fi
-            echo "Push-Race mit Parallel-Job, Retry $i/3 in 10s"
-            sleep 10
-            git pull --rebase origin main
-          done
-          if [ "$pushed" = "0" ]; then echo "Push nach 3 Versuchen fehlgeschlagen"; exit 1; fi
-
-      - name: Alarm bei leerem EPG
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          OPEN=$(gh issue list --search "EPG leer" --state open --json number --jq length)
-          if [ "$OPEN" = "0" ]; then
-            gh issue create --title "EPG leer: epg-lb.xml ohne Daten" \
-              --body "Der EPG-Job ist fehlgeschlagen oder liefert keine Sendungen. Bitte epg-generate.js / Quellen prüfen."
-          else
-            echo "Alarm-Issue bereits offen"
-          fi
-
   pages:
     runs-on: ubuntu-latest
     steps:

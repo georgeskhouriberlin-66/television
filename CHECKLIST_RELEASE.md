@@ -93,7 +93,7 @@
 - [ ] Player-Qualität (Auto/HD/SD) einstellbar
 - [ ] About / Impressum / Datenschutz-Einträge vorhanden
 
-### EPG / Channel List
+### Channel List
 - [ ] Channel-Liste lädt (mock / live)
 - [ ] Kategorien filterbar
 - [ ] Scrolling: TvLazyColumn flüssig, kein Jank
@@ -146,7 +146,7 @@
 | Banne (xxxhdpi) | 640×360 | `drawable-xxxhdpi/banner.png` | ☐ |
 | **Screenshot 1 (TV)** | 1920×1080 | `assets/store/screenshot_1_home.png` | ☐ |
 | **Screenshot 2 (TV)** | 1920×1080 | `assets/store/screenshot_2_player.png` | ☐ |
-| **Screenshot 3 (TV)** | 1920×1080 | `assets/store/screenshot_3_epg.png` | ☐ |
+| **Screenshot 3 (TV)** | 1920×1080 | `assets/store/screenshot_3_channel_list.png` | ☐ |
 | **Screenshot 4 (TV)** | 1920×1080 | `assets/store/screenshot_4_channel.png` | ☐ |
 | **Screenshot 5 (TV)** | 1920×1080 | `assets/store/screenshot_5_settings.png` | ☐ |
 | Feature Graphic | 1024×500 | `assets/store/feature_1024x500.png` | ☐ |

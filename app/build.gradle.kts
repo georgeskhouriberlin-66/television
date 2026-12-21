@@ -18,8 +18,8 @@ android {
         applicationId = "com.phoenizia.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 20513
-        versionName = "2.5.13"
+        versionCode = 20514
+        versionName = "2.5.14"
     }
 
     signingConfigs {

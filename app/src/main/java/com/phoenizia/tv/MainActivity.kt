@@ -453,124 +453,20 @@ class MainActivity : ComponentActivity() {
                     conn.disconnect()
                     val size = bytes.size
                     android.util.Log.i("PVTV", "fetchUrl OK: ${size} bytes from $url (gzip=${conn.contentEncoding})")
-                    if (size > 512 * 1024) {
-                        // Large body: save to temp file, let loadEpgFile parse it natively
-                        val tempFile = java.io.File(activity.cacheDir, "fetch_${System.currentTimeMillis()}.tmp")
-                        tempFile.writeBytes(bytes)
-                        android.util.Log.i("PVTV", "fetchUrl: saved ${size} bytes to ${tempFile.absolutePath}")
-                        activity.runOnUiThread {
-                            activity.webView.evaluateJavascript(
-                                "window.__fetchResult && window.__fetchResult('$callbackId',{file:'${tempFile.absolutePath}'},null)",
-                                null
-                            )
-                        }
-                    } else {
-                        // Base64 statt inline-String: String.replace() ohne Regex ersetzt nur
-                        // das ERSTE Vorkommen -> mehrzeilige Inhalte haben den JS-Callback
-                        // still sterben lassen (SyntaxError, kein Log). Die JS-Seite kann b64.
-                        val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
-                        activity.runOnUiThread {
-                            activity.webView.evaluateJavascript(
-                                "window.__fetchResult && window.__fetchResult('$callbackId',{b64:'$b64'},null)",
-                                null
-                            )
-                        }
+                    // Base64 statt inline-String: String.replace() ohne Regex ersetzt nur
+                    // das ERSTE Vorkommen -> mehrzeilige Inhalte haben den JS-Callback
+                    // still sterben lassen (SyntaxError, kein Log). Die JS-Seite kann b64.
+                    val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+                    activity.runOnUiThread {
+                        activity.webView.evaluateJavascript(
+                            "window.__fetchResult && window.__fetchResult('$callbackId',{b64:'$b64'},null)",
+                            null
+                        )
                     }
                 } catch (e: Exception) {
                     val msg = e.message ?: "unknown error"
                     android.util.Log.e("PVTV", "fetchUrl error: $msg (url=$url)")
                     val safe = msg.replace(Regex("[\\\\'\\r\\n]"), " ")
-                    activity.runOnUiThread {
-                        activity.webView.evaluateJavascript(
-                            "window.__fetchResult && window.__fetchResult('$callbackId',null,'$safe')",
-                            null
-                        )
-                    }
-                }
-            }.start()
-        }
-
-        @JavascriptInterface
-        fun loadEpgFile(path: String, callbackId: String) {
-            Thread {
-                try {
-                    android.util.Log.i("PVTV", "loadEpgFile: $path")
-                    val parser = android.util.Xml.newPullParser()
-                    val inputStream = java.io.FileInputStream(path)
-                    parser.setInput(inputStream, "UTF-8")
-
-                    val epgMap = mutableMapOf<String, MutableList<Map<String, String>>>()
-                    var eventType = parser.eventType
-                    var inProgramme = false
-                    var channel = ""
-                    var start = ""
-                    var stop = ""
-                    var title = ""
-                    var inTitle = false
-
-                    while (eventType != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-                        when (eventType) {
-                            org.xmlpull.v1.XmlPullParser.START_TAG -> {
-                                when (parser.name) {
-                                    "programme" -> {
-                                        inProgramme = true
-                                        channel = parser.getAttributeValue(null, "channel") ?: ""
-                                        start = parser.getAttributeValue(null, "start") ?: ""
-                                        stop = parser.getAttributeValue(null, "stop") ?: ""
-                                        title = ""
-                                    }
-                                    "title" -> if (inProgramme) inTitle = true
-                                }
-                            }
-                            org.xmlpull.v1.XmlPullParser.TEXT -> {
-                                if (inTitle) title = parser.text ?: ""
-                            }
-                            org.xmlpull.v1.XmlPullParser.END_TAG -> {
-                                when (parser.name) {
-                                    "programme" -> {
-                                        if (inProgramme && channel.isNotEmpty()) {
-                                            epgMap.getOrPut(channel) { mutableListOf() }
-                                                .add(mapOf("start" to start, "stop" to stop, "title" to title))
-                                        }
-                                        inProgramme = false
-                                    }
-                                    "title" -> inTitle = false
-                                }
-                            }
-                        }
-                        eventType = parser.next()
-                    }
-                    inputStream.close()
-                    java.io.File(path).delete()
-
-                    val channelCount = epgMap.size
-                    val totalProgrammes = epgMap.values.sumOf { it.size }
-                    android.util.Log.i("PVTV", "EPG parsed: $channelCount channels, $totalProgrammes programmes")
-
-                    val json = org.json.JSONObject(epgMap.mapValues { (_, programmes) ->
-                        org.json.JSONArray().apply {
-                            programmes.forEach { p ->
-                                put(org.json.JSONObject().apply {
-                                    put("start", p["start"] ?: "")
-                                    put("stop", p["stop"] ?: "")
-                                    put("title", p["title"] ?: "")
-                                })
-                            }
-                        }
-                    }).toString()
-
-                    android.util.Log.i("PVTV", "EPG JSON: ${json.length} chars")
-                    val safeJson = json.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("\r", "")
-                    activity.runOnUiThread {
-                        activity.webView.evaluateJavascript(
-                            "window.__fetchResult && window.__fetchResult('$callbackId','$safeJson',null)",
-                            null
-                        )
-                    }
-                } catch (e: Exception) {
-                    val msg = e.message ?: "EPG parse error"
-                    android.util.Log.e("PVTV", "loadEpgFile error: $msg")
-                    val safe = msg.replace("\\", "\\\\").replace("'", "\\'")
                     activity.runOnUiThread {
                         activity.webView.evaluateJavascript(
                             "window.__fetchResult && window.__fetchResult('$callbackId',null,'$safe')",
