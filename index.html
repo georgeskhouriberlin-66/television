@@ -69,7 +69,6 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 .ci-name{font-size:38px;font-weight:800;text-shadow:0 2px 16px rgba(0,0,0,.9);margin-bottom:6px;display:flex;align-items:center;gap:14px}
 .ci-dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);flex-shrink:0;animation:pu 1.5s ease-in-out infinite}
 @keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}
-.ci-epg{font-size:20px;color:var(--txt2);font-family:var(--fm);min-height:26px}
 
 /* ── Error ── */
 #err-ov{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(0,0,0,.7);pointer-events:none}
@@ -81,6 +80,11 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 ══════════════════════════ */
 #startup{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;transition:opacity .6s ease;opacity:1}
 #startup.hide{opacity:0;pointer-events:none}
+.st-inner{display:none}
+body.native #startup{z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.native .st-inner{display:flex;flex-direction:column;align-items:center;gap:22px}
+#startup-logo{height:36vh;width:auto;display:block}
+#startup-title{font-family:var(--f);font-size:clamp(20px,3.2vh,40px);font-weight:500;letter-spacing:.22em;color:#fff;text-align:center}
 
 /* ══════════════════════════
    HAUPT-UI
@@ -138,11 +142,10 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 .ci.near{background:rgba(8,11,20,.9);min-height:102px!important;padding:10px 16px}
 .ci.near .cn-name{font-size:17px}
 .ci.near .cl{width:44px;height:32px}
-/* .ci.near .cn-epg{display:none} — EPG bleibt sichtbar */
 .ci.far{background:rgba(8,11,20,.88);min-height:58px!important;padding:6px 16px}
 .ci.far .cn-name{font-size:13px;color:rgba(255,255,255,.5)}
 .ci.far .cl{width:28px;height:20px}
-.ci.far .cn-epg,.ci.far .fs{display:none}
+.ci.far .fs{display:none}
 @keyframes snapIn{
   0%{transform:scale(.92);opacity:0}
   100%{transform:scale(1);opacity:1}
@@ -153,17 +156,15 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 }
 .ci .cl,
 .ci .cn-name,
-.ci .cn-epg,
 .ci .cn-grp{animation:slideContent .3s cubic-bezier(.34,1.56,.64,1) both}
 .ci[data-dir=prev] .cl,
 .ci[data-dir=prev] .cn-name,
-.ci[data-dir=prev] .cn-epg,
 .ci[data-dir=prev] .cn-grp{animation-name:slideContentRev}
 @keyframes slideContentRev{
   0%{transform:translateY(-24px);opacity:0}
   100%{transform:translateY(0);opacity:1}
 }
-@media(prefers-reduced-motion){.ci,.ci .cl,.ci .cn-name,.ci .cn-epg,.ci .cn-grp{animation:none}}
+@media(prefers-reduced-motion){.ci,.ci .cl,.ci .cn-name,.ci .cn-grp{animation:none}}
 .ci.focused{
   opacity:1!important;min-height:160px;background:var(--acc);
   border:2px solid var(--gold);border-radius:var(--phz-r-md);
@@ -179,7 +180,6 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 }
 
 .ci.focused .cn-name{font-size:22px;font-weight:900;color:#000!important}
-.ci.focused .cn-epg{font-size:14px;color:rgba(0,0,0,.65)}
 .ci.focused .cl{width:56px;height:42px}
 .ci.focused .clf{font-size:26px}
 .ci.focused .fs{display:flex;align-items:center;color:rgba(0,50,65,.45)}
@@ -192,13 +192,12 @@ html:focus,body:focus,html:focus-visible,body:focus-visible,#video-bg:focus{outl
 .clf{font-size:16px}
 .cn{flex:1;min-width:0}
 .cn-num{position:absolute;top:6px;right:10px;font-size:22px;font-weight:800;font-family:var(--fm);color:var(--txt2);pointer-events:none;line-height:1;transition:color var(--phz-dur-fast),font-size var(--phz-dur-fast)}
-.cn-num,.ci .cn-name,.ci .cn-epg,.ci .cn-grp{animation:slideContent .3s cubic-bezier(.34,1.56,.64,1) both}
+.cn-num,.ci .cn-name,.ci .cn-grp{animation:slideContent .3s cubic-bezier(.34,1.56,.64,1) both}
 .ci[data-dir=prev] .cn-num{animation-name:slideContentRev}
 .ci.focused .cn-num{font-size:36px;font-weight:900;color:rgba(0,0,0,.55)}
 .cn-grp{font-size:10px;color:var(--txt3);font-family:var(--fm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1px}
 .ci.focused .cn-grp{color:rgba(0,0,0,.55)}
 .cn-name{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.72);line-height:1.2;text-shadow:0 2px 3px rgba(0,0,0,.4)}
-.cn-epg{font-size:12px;color:var(--txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;font-family:var(--fm)}
 .fs{color:var(--txt3);font-size:18px;flex-shrink:0}
 
 /* ── Category Bar ── */
@@ -505,7 +504,7 @@ body.touchy .sb-nav-hint{display:none}
 body.touchy #ch-list{flex:1;overflow-y:auto;overflow-x:hidden;justify-content:flex-start;padding:8px 3%;gap:6px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
 body.touchy .ci{padding:12px;min-height:82px;gap:10px;transition:none}
 body.touchy .ci.focused{min-height:104px;animation:none}
-body.touchy .ci .cl,body.touchy .ci .cn-name,body.touchy .ci .cn-epg,body.touchy .ci .cn-grp{animation:none}
+body.touchy .ci .cl,body.touchy .ci .cn-name,body.touchy .ci .cn-grp{animation:none}
 body.touchy .ci .cl{transition:none}
 body.touchy .ci.focused .cn-name{font-size:16px;font-weight:800}
 body.touchy .ci.focused .cl{width:40px;height:28px}
@@ -518,11 +517,9 @@ body.touchy .ci.far{min-height:56px!important;padding:8px 12px}
 body.touchy .ci.far .cn-name{font-size:12px;font-weight:400}
 body.touchy .ci.far .cl{width:26px;height:18px}
 body.touchy .ci.far .clf{font-size:11px}
-body.touchy .ci.far .cn-epg{display:none}
 body.touchy .cn-name{font-size:14px}
 body.touchy .cl{width:36px;height:26px;border-radius:var(--phz-r-sm)}
 body.touchy .clf{font-size:14px}
-body.touchy .cn-epg{font-size:11px}
 body.touchy .cn-num{font-size:15px;font-weight:700}
 body.touchy .fs{font-size:15px}
 body.touchy .mm-hint{display:none}
@@ -532,7 +529,6 @@ body.touchy .tb-btn{padding:4px 8px;font-size:12px;min-width:28px}
 body.touchy #ch-info{padding:6px 14px 12px}
 body.touchy #ch-info .ci-name{font-size:18px}
 body.touchy .ci-dot{width:7px;height:7px}
-body.touchy .ci-epg{font-size:12px}
 body.touchy .sc-set-card{min-height:58px;padding:8px 14px}
 body.touchy .sc-set-card .sc-set-lbl{font-size:15px}
 body.touchy #err-msg{font-size:16px;max-width:280px}
@@ -560,16 +556,16 @@ body.touchy #toast{top:70px;right:14px;left:14px;font-size:13px;padding:10px 16p
 
 <div id="ch-info">
   <div class="ci-name"><span class="ci-dot"></span><span id="ci-name">—</span></div>
-  <div class="ci-epg" id="ci-epg"></div>
 </div>
 
 <div id="err-ov"><div style="font-size:44px">⚠️</div><div id="err-msg">Stream nicht verfügbar.</div></div>
 
 <!-- Startup Screen -->
 <div id="startup">
-  <!-- ANIM-SLOT: hier kommt die Startup-Animation (Lottie/SVG) rein.
-       Bewusst kein <video>: ein zweiter Decoder beim Kaltstart war Teil der Boot-Probleme. -->
-
+  <div class="st-inner">
+    <img id="startup-logo" src="logo.png" alt="">
+    <div id="startup-title">PHOENICIA TELEVISION</div>
+  </div>
 </div>
 
 <!-- Haupt-UI -->
@@ -664,10 +660,6 @@ body.touchy #toast{top:70px;right:14px;left:14px;font-size:13px;padding:10px 16p
       <span class="inp-lbl">M3U-URL</span>
       <input class="inp inp-url" id="iurl" type="url" placeholder="https://example.com/sender.m3u" autocomplete="off" spellcheck="false">
     </div>
-    <div class="inp-wrap">
-      <span class="inp-lbl">EPG-URL (optional)</span>
-      <input class="inp inp-url" id="iepg" type="url" placeholder="https://example.com/epg.xml" autocomplete="off" spellcheck="false">
-    </div>
     </div>
   </div>
 
@@ -688,7 +680,6 @@ body.touchy #toast{top:70px;right:14px;left:14px;font-size:13px;padding:10px 16p
     <div class="sc-lbl">Einstellungen</div>
     <div class="sc-set-card sc-set-orange" id="sp-appupd"><span class="sc-set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span><span class="sc-set-lbl">Update</span><span class="sc-set-val" id="sp-appupd-v">v2.5.3</span></div>
     <div class="sc-set-card sc-set-olive" id="sp-upd"><span class="sc-set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span><span class="sc-set-lbl">Sender aktualisieren</span><span class="sc-set-val" id="sp-upd-v">—</span></div>
-    <div class="sc-set-card sc-set-navy" id="sp-epg"><span class="sc-set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></span><span class="sc-set-lbl">EPG</span><div class="tog" id="tg-epg"></div></div>
     <div class="sc-set-card sc-set-lav" id="sp-sub"><span class="sc-set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h10M7 15.5h6"/></svg></span><span class="sc-set-lbl">Untertitel</span><div class="tog" id="tg-sub"></div></div>
   </div>
   </div>
@@ -712,11 +703,7 @@ window.__fetchResult = function(id, data, error) {
   if (!cb) return;
   delete window.__fetchCallbacks[id];
   if (error) cb.reject(new Error(error));
-  else if (data && data.file) {
-    // Large file: let Kotlin parse XMLTV natively, re-use callback
-    window.__fetchCallbacks[id] = cb;
-    Android.loadEpgFile(data.file, id);
-  } else if (data && data.b64) {
+  else if (data && data.b64) {
     // Decode base64-encoded response
     try {
       const bin = atob(data.b64);
@@ -739,8 +726,8 @@ function nativeFetch(url) {
 }
 
 const BUILTIN = [
-  {id:'libanon',              name:'🇱🇧 Libanon',              url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/libanon.m3u', epgUrl:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/epg-lb.xml'},
-  {id:'christian',            name:'✝️ Christian',            url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/christian.m3u', epgUrl:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/epg-lb.xml'},
+  {id:'libanon',              name:'🇱🇧 Libanon',              url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/libanon.m3u'},
+  {id:'christian',            name:'✝️ Christian',            url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/christian.m3u'},
   {id:'christliche_sender',   name:'⛪ Alle Christlichen',    url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/alle_christlichen_sender.m3u'},
   {id:'gulf',                 name:'🌴 Gulf',                 url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/gulf.m3u'},
   {id:'turkiye',              name:'🇹🇷 Türkei',              url:'https://raw.githubusercontent.com/georgeskhouriberlin-66/television/main/turkiye.m3u'},
@@ -790,7 +777,7 @@ function startAutoDetection(intervalMs = 300000) {
   watchInterval = setInterval(detectNewPlaylists, intervalMs);
 }
 
-const LS={DONE:'fs_done',CPL:'fs_cpl',CCH:'fs_cch',FAVS:'fs_favs',CUSTOM:'fs_custom',EPG:'fs_epg',SUB:'fs_sub',SEL:'fs_sel',DEAD:'fs_dead'};
+const LS={DONE:'fs_done',CPL:'fs_cpl',CCH:'fs_cch',FAVS:'fs_favs',CUSTOM:'fs_custom',SUB:'fs_sub',SEL:'fs_sel',DEAD:'fs_dead'};
 const gs=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const ss=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let favSet=new Set();
@@ -803,22 +790,22 @@ window._dbgPush=(msg)=>{window._dbg.push(msg);if(window._dbg.length>50)window._d
 
 let allCh=[], flatCh=[], hls=null, activeCh=null, activePlId=null, activeCat='';
 let lastTuneTs=0,lastAutoFix=0;
-let showFavs=false, epgOn=true, subOn=false, focusIdx=0, uiOpen=false, navDir='next';
-let chInfoTimer=null, epgData={}, loadedPl={}, customPl=[], allPls=[], uiTimer=null;
+let showFavs=false, subOn=false, focusIdx=0, uiOpen=false, navDir='next';
+let chInfoTimer=null, loadedPl={}, customPl=[], allPls=[], uiTimer=null;
 let chNumInput='', chNumTimer=null, navHistory=[];
 const CH_NUM_DELAY=800;
 
 const $=id=>document.getElementById(id);
 const vid=$('vid'), aud=$('aud'), nosig=$('nosig'), loadOv=$('load-ov');
-const chInfo=$('ch-info'), ciName=$('ci-name'), ciEpg=$('ci-epg');
+const chInfo=$('ch-info'), ciName=$('ci-name');
 const errOv=$('err-ov'), errMsg=$('err-msg');
 const ui=$('ui');
 const chList=$('ch-list');
 const setup=$('setup'), setupStart=$('setup-start'), scSt=$('sc-st');
 const builtinGrid=$('builtin-grid'), savedWrap=$('saved-wrap');
-const tgEpg=$('tg-epg'), tgSub=$('tg-sub');
+const tgSub=$('tg-sub');
 const chNumOv=$('ch-num-ov'), chNumDigits=$('ch-num-digits');
-const startup=$('startup');
+const startup=$('startup'), startupAt=Date.now();
 
 /* ── Channel Counter ── */
 const chCounter=$('ch-counter'),chCounterNum=$('ch-counter-num');
@@ -840,19 +827,22 @@ function updateChCounterTotal(){
 }
 
 /* ── Startup-Overlay ──
-   Kein Video mehr: #startup ist nur noch der schwarze Grund, der beim ersten Paint
-   gesetzt ist und in init() ausgeblendet wird. Hier kommt die Animation rein. */
+   Web: nur der schwarze Grund bis init(). Native: Logo + Schrift 3s, dann ausblenden. */
+function dismissStartup(){
+  if(typeof Android==='undefined'){startup.style.display='none';return}
+  setTimeout(()=>{startup.classList.add('hide');setTimeout(()=>{startup.style.display='none'},650)},Math.max(0,3000-(Date.now()-startupAt)));
+}
 
 /* ── M3U Parser ── */
 function parseM3U(text){
   if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
   const lines=text.split(/\r?\n/),nameRe=/^#EXTINF[^,]*,(.+)$/,attrRe=/([\w-]+)="([^"]*)"/g,urlRe=/^(https?|rtmp|rtsp):\/\//;
-  const raw=[];let meta=null,epgUrl='';
+  const raw=[];let meta=null;
   const flush=()=>{if(meta&&meta.urls.length)raw.push({...meta});meta=null};
   for(const line of lines){
     const l=line.trim();
     if(!l){flush();continue}
-    if(l.startsWith('#EXTM3U')){const em=l.match(/(?:x-tvg-url|url-tvg)="([^"]+)"/i);if(em)epgUrl=em[1];continue}
+    if(l.startsWith('#EXTM3U'))continue;
     if(l.startsWith('#')&&!l.startsWith('#EXTINF')){flush();continue}
     if(l.startsWith('#EXTINF')){
       flush();meta={name:'',logo:'',group:'',tvgId:'',urls:[]};
@@ -870,7 +860,7 @@ function parseM3U(text){
     else{const geo=/\[Geo-blocked\]/i.test(ch.name),part=/\[Not 24\/7\]/i.test(ch.name);const n=ch.name.replace(/\s*\(\d{3,4}p\)/gi,'').replace(/\s*\[Not 24\/7\]/gi,'').replace(/\s*\[Geo-blocked\]/gi,'').trim();merged.set(key,{...ch,name:n||ch.name,geo,part})}
   }
   const utf8=s=>{if(!s||[...s].every(c=>c.charCodeAt(0)<128))return s;try{const b=new Uint8Array([...s].map(c=>c.charCodeAt(0)));const d=new TextDecoder('utf-8').decode(b);const r1=[...s].filter(c=>c==='\uFFFD').length;const r2=[...d].filter(c=>c==='\uFFFD').length;if(r2<r1)return d;if(r2===r1&&d!==s)return d;return s}catch{return s}};
-  return{channels:[...merged.values()].map(ch=>({...ch,name:utf8(ch.name),group:utf8(ch.group)})),epgUrl};
+  return{channels:[...merged.values()].map(ch=>({...ch,name:utf8(ch.name),group:utf8(ch.group)}))};
 }
 
 /* ── Fetch ── */
@@ -939,14 +929,12 @@ async function loadPlaylist(pl,autoPlay=true){
   setScSt('ld','⏳ Lade '+pl.name+'…');
   try{
     const text=await fetchText(pl.url,12000,true);
-    const{channels,epgUrl:m3uEpg}=parseM3U(text);
+    const{channels}=parseM3U(text);
     if(!channels.length)throw new Error('Keine Kanäle.');
     loadedPl[pl.id]=channels;
     try{const pc=gs('pl_counts')||{};pc[pl.id]=channels.length;ss('pl_counts',pc)}catch(_){}
     activePlId=pl.id;
     ss(LS.CPL,pl.id);
-    const epgUrl=(BUILTIN.find(p=>p.id===pl.id)?.epgUrl)||m3uEpg||'';
-    if(epgUrl&&epgOn)loadEPG(epgUrl);
     const _pln=$('sp-pln');if(_pln)_pln.textContent=pl.name;
     $('sp-upd-v').textContent=pl.name;
     allCh=channels;if(!globalCatOn)activeCat='';else if(activeCat){const grps=new Set(channels.map(c=>c.group||'Weitere'));if(!grps.has(activeCat))activeCat='';}
@@ -979,7 +967,6 @@ function _initTileCache(){
     const logoFallback=document.createElement('span');logoFallback.className='clf';logoFallback.textContent='📺';logo.appendChild(logoFallback);
     const cn=document.createElement('div');cn.className='cn';
     const cnName=document.createElement('div');cnName.className='cn-name';cn.appendChild(cnName);
-    const cnEpg=document.createElement('div');cnEpg.className='cn-epg';cn.appendChild(cnEpg);
     const num=document.createElement('span');num.className='cn-num';
     const star=document.createElement('span');star.className='fs';
     const bdg=document.createElement('span');bdg.className='ci-badge';
@@ -1027,10 +1014,6 @@ function renderTiles(dir){
       if(logoFallback)logoFallback.style.display='';
     }
     wrap.querySelector('.cn-name').textContent=ch.name;
-    const epg=(isFocused||isNear)&&epgOn?getCurrentEPG(ch.tvgId):null;
-    const epgNext=((isFocused||(isNear&&!epg))&&epgOn)?getNextEPG(ch.tvgId):null;
-    const epgText=epg?(()=>{const s=parseET(epg.start),e=parseET(epg.stop);const time=s&&e?`${fmtEPGTime(s)}–${fmtEPGTime(e)} `:'';let t=time+epg.title;if(isFocused&&epgNext)t+=` ▸ ${epgNext.title}`;return t})():(epgNext?(()=>{const s=parseET(epgNext.start);return`▸ ${fmtEPGTime(s)} ${epgNext.title}`})():'');
-    wrap.querySelector('.cn-epg').textContent=epgText;
     const chIdx=flatCh.indexOf(ch);
     wrap.querySelector('.cn-num').textContent=chIdx>=0?chIdx+1:'';
     const chFav=isFav(ch.urls[0]);
@@ -1058,14 +1041,6 @@ function renderTiles(dir){
   }
 }
 
-function mobileEpgText(ch,focused){
-  if(!epgOn)return'';
-  const epg=getCurrentEPG(ch.tvgId);
-  if(epg){const s=parseET(epg.start),e=parseET(epg.stop);const time=s&&e?fmtEPGTime(s)+'–'+fmtEPGTime(e)+' ':'';let t=time+epg.title;if(focused){const nx2=getNextEPG(ch.tvgId);if(nx2)t+=' ▸ '+nx2.title}return t}
-  const nx=getNextEPG(ch.tvgId);
-  if(nx){const s=parseET(nx.start);return'▸ '+fmtEPGTime(s)+' '+nx.title}
-  return'';
-}
 function mobileTileCls(idx,chFav,isActive){
   let cls='ci';
   if(idx===focusIdx)cls+=' focused';
@@ -1092,8 +1067,7 @@ function makeMobileTile(ch,idx){
   }else{const fb=document.createElement('span');fb.className='clf';fb.textContent='📺';logo.appendChild(fb)}
   const cn=document.createElement('div');cn.className='cn';
   const cnName=document.createElement('div');cnName.className='cn-name';cnName.textContent=ch.name;
-  const cnEpg=document.createElement('div');cnEpg.className='cn-epg';cnEpg.textContent=(idx===focusIdx||Math.abs(idx-focusIdx)===1)?mobileEpgText(ch,idx===focusIdx):'';
-  cn.appendChild(cnName);cn.appendChild(cnEpg);
+  cn.appendChild(cnName);
   const num=document.createElement('span');num.className='cn-num';num.textContent=(idx+1);
   const star=document.createElement('span');star.className='fs';star.textContent=chFav?'★':'☆';star.style.display=(idx===focusIdx||chFav)?'':'none';
   const bdg=document.createElement('span');const fl=[];if(ch.geo)fl.push('Geo');if(ch.part)fl.push('Not 24/7');
@@ -1119,8 +1093,6 @@ function refreshMobileTiles(){
     w.className=mobileTileCls(idx<0?i:idx,on,active);
     const star=w.querySelector('.fs');
     if(star){star.textContent=on?'★':'☆';star.style.display=(idx===focusIdx||on)?'':'none'}
-    const ep=w.querySelector('.cn-epg');
-    if(ep)ep.textContent=(idx===focusIdx||Math.abs(idx-focusIdx)===1)?mobileEpgText(ch,idx===focusIdx):'';
   }
 }
 function renderTilesMobile(){
@@ -1275,17 +1247,6 @@ function playChannel(ch){
 
 function showChInfo(ch){
   ciName.textContent=ch.name;
-  const epg=getCurrentEPG(ch.tvgId);
-  if(epg){
-    const s=parseET(epg.start),e=parseET(epg.stop);
-    const time=s&&e?`${fmtEPGTime(s)}–${fmtEPGTime(e)}`:'';
-    const next=getNextEPG(ch.tvgId);
-    ciEpg.innerHTML=`${time?`<span style="color:var(--acc)">${time}</span> `:''}${esc(epg.title)}${next?` <span style="color:var(--txt3);margin-left:8px">→ ${esc(next.title)}</span>`:''}`;
-  }else{
-    const next=getNextEPG(ch.tvgId);
-    if(next){const s=parseET(next.start);ciEpg.innerHTML=`<span style="color:var(--txt3)">Demnächst ${fmtEPGTime(s)}:</span> ${esc(next.title)}`}
-    else{ciEpg.textContent=''}
-  }
   chInfo.classList.add('show');clearTimeout(chInfoTimer);if(!uiOpen)chInfoTimer=setTimeout(()=>chInfo.classList.remove('show'),4000);
 }
 
@@ -1414,7 +1375,6 @@ function toggleUI(){uiOpen?hideUI():showUI()}
 
 /* ── Settings ── */
 /* ── Settings (auf Setup-Seite) ── */
-$('sp-epg').addEventListener('click',()=>{epgOn=!epgOn;ss(LS.EPG,epgOn);tgEpg.classList.toggle('on',epgOn);toast(epgOn?'EPG aktiv':'EPG aus')});
 $('sp-sub').addEventListener('click',()=>{subOn=!subOn;ss(LS.SUB,subOn);tgSub.classList.toggle('on',subOn);toggleSubs();toast(subOn?'Untertitel an':'Untertitel aus')});
 $('sp-upd').addEventListener('click',()=>{ss(LS.DEAD,{});const pl=allPls.find(p=>p.id===activePlId);if(pl)loadPlaylist(pl);toast('🔄 Aktualisiere…')});
 $('sp-appupd').addEventListener('click',()=>{if(typeof Android!=='undefined'&&Android.checkForUpdate){$('sp-appupd-v').textContent='Suche…';Android.checkForUpdate()}else toast('⚠ Update-Check nicht verfügbar')});
@@ -1594,7 +1554,7 @@ function scAdvToggle(){scAdvOpen=!scAdvOpen;$('sc-adv-b').style.display=scAdvOpe
 function showSetupPage(w){$('sc-page-lists').style.display=w==='lists'?'':'none';$('sc-page-settings').style.display=w==='settings'?'':'none';setup.classList.remove('off');setup.scrollTop=0;setupFocusInit();try{void setup.offsetHeight;const pg=$(w==='lists'?'sc-page-lists':'sc-page-settings');if(pg){pg.style.opacity='0.99';requestAnimationFrame(()=>{try{pg.style.opacity=''}catch(_){}})}}catch(_){}}
 function setupTargets(){
   setupCards=[...builtinGrid.querySelectorAll('.sc-card')];
-  setupTail=[$('btn-sel-all'),$('btn-sel-none'),$('sc-adv-h'),...savedWrap.querySelectorAll('.saved-row'),$('iname'),$('iurl'),$('iepg'),$('setup-start'),$('sp-appupd'),$('sp-upd'),$('sp-epg'),$('sp-sub')].filter(el=>el&&visRect(el));
+  setupTail=[$('btn-sel-all'),$('btn-sel-none'),$('sc-adv-h'),...savedWrap.querySelectorAll('.saved-row'),$('iname'),$('iurl'),$('setup-start'),$('sp-appupd'),$('sp-upd'),$('sp-sub')].filter(el=>el&&visRect(el));
   const inameEl=$('iname');
   setupScrollIdx=inameEl?setupTail.indexOf(inameEl):0;
 }
@@ -1985,30 +1945,6 @@ document.addEventListener('mousemove',()=>{
     if(!uiOpen)showUI();else{armUIHide(4000)}pokeDeskBtns()}
 });
 
-/* ── EPG ── */
-async function loadEPG(url){
-  if(!url)return;
-  toast('📡 Lade EPG…');
-  try{
-    let t;
-    try{t=await nativeFetch(url)}
-    catch(e){console.warn('nativeFetch EPG failed, trying CORS:',e.message);t=await fetchText(url,60000)}
-    epgData=parseXMLTV(t);
-    const count=Object.keys(epgData).length;
-    toast('✓ EPG geladen: '+count+' Sender');
-    renderTiles();
-  }catch(e){
-    console.warn('EPG:',e.message);
-    toast('⚠ EPG Fehler: '+e.message);
-  }
-}
-function parseXMLTV(xml){const data={},doc=new DOMParser().parseFromString(xml,'text/xml');doc.querySelectorAll('programme').forEach(p=>{const ch=p.getAttribute('channel');if(!ch)return;if(!data[ch])data[ch]=[];data[ch].push({start:p.getAttribute('start'),stop:p.getAttribute('stop'),title:(p.querySelector('title')||{}).textContent||''})});return data}
-function getCurrentEPG(tvgId){if(!epgOn||!tvgId)return null;const ids=[tvgId];const m=/^(.+)@[^@]+$/.exec(tvgId);if(m)ids.push(m[1]);const now=Date.now();for(const id of ids){const l=epgData[id];if(!l)continue;const f=l.find(p=>{const s=parseET(p.start),e=parseET(p.stop);return s&&e&&now>=s&&now<=e});if(f)return f}return null}
-function epgIds(tvgId){const ids=[tvgId];const m=/^(.+)@[^@]+$/.exec(tvgId||'');if(m)ids.push(m[1]);return ids}
-function getNextEPG(tvgId){if(!epgOn||!tvgId)return null;const now=Date.now();for(const id of epgIds(tvgId)){const l=epgData[id];if(!l)continue;const f=l.find(p=>{const s=parseET(p.start);return s&&s>now});if(f)return f}return null}
-function fmtEPGTime(t){if(!t)return'';try{const p=new Intl.DateTimeFormat('de-DE',{timeZone:'Asia/Beirut',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(t));const g=k=>{const x=p.find(y=>y.type===k);return x?x.value:'00'};return`${g('hour')}:${g('minute')}`}catch(e){const d=new Date(t);return`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}}
-function parseET(t){if(!t)return null;const m=t.match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s*([+-]\d{4})?/);if(!m)return null;return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}${m[7]||'+0000'}`).getTime()}
-
 /* ── Card-in animation helper (transition-based, Fire OS compatible) ── */
 function triggerCardIn(container,sel,stagger){
   const cards=container.querySelectorAll(sel);
@@ -2072,7 +2008,7 @@ function renderSaved(){
   customPl.forEach((pl,i)=>{
     const r=document.createElement('div');r.className='saved-row';
     r.innerHTML=`<span class="sr-name">${esc(pl.name)}</span><span class="sr-url">${esc(pl.url)}</span><span class="sr-del" data-i="${i}">✕</span>`;
-    r.addEventListener('click',e=>{if(e.target.classList.contains('sr-del')){customPl.splice(+e.target.dataset.i,1);ss(LS.CUSTOM,customPl);renderSaved();return}$('iurl').value=pl.url;$('iname').value=pl.name;if(pl.epgUrl)$('iepg').value=pl.epgUrl});
+    r.addEventListener('click',e=>{if(e.target.classList.contains('sr-del')){customPl.splice(+e.target.dataset.i,1);ss(LS.CUSTOM,customPl);renderSaved();return}$('iurl').value=pl.url;$('iname').value=pl.name});
     savedWrap.appendChild(r);
   });
   setupFocusInit();
@@ -2100,8 +2036,8 @@ function plIco(id){
 async function applySetupAndStart(){
   const selBuiltin=[...builtinGrid.querySelectorAll('.sc-card.sel')].map(b=>b.dataset.id);
   ss(LS.SEL,selBuiltin);
-  const url=($('iurl').value||'').trim(),name=($('iname').value||'').trim()||'Eigene',epgUrl=($('iepg').value||'').trim();
-  if(url){customPl=gs(LS.CUSTOM)||[];if(!customPl.find(p=>p.url===url)){customPl.push({id:'c_'+Date.now(),name,url,epgUrl});ss(LS.CUSTOM,customPl)}$('iurl').value='';$('iname').value='';$('iepg').value='';renderSaved()}
+  const url=($('iurl').value||'').trim(),name=($('iname').value||'').trim()||'Eigene';
+  if(url){customPl=gs(LS.CUSTOM)||[];if(!customPl.find(p=>p.url===url)){customPl.push({id:'c_'+Date.now(),name,url});ss(LS.CUSTOM,customPl)}$('iurl').value='';$('iname').value='';renderSaved()}
   buildAllPls(selBuiltin);
   if(!allPls.length){setScSt('err','Bitte mindestens einen Sender wählen.');return false}
   setupStart.disabled=true;
@@ -2122,14 +2058,12 @@ function toast(msg,dur=2200){const el=$('toast');el.textContent=msg;el.classList
 
 /* ── Init ── */
 async function init(){
-  epgOn=gs(LS.EPG)!==null?gs(LS.EPG):true;
-  tgEpg.classList.toggle('on',epgOn);
   subOn=gs(LS.SUB)!==null?gs(LS.SUB):false;
   tgSub.classList.toggle('on',subOn);
   refreshFavSet();
   const done=gs('fs_done');
-  if(!done){buildBuiltinGrid();renderSaved();showSetupPage('lists');triggerCardIn(builtinGrid,'.sc-card');startup.style.display='none';ui.classList.add('show');console.log('PVTV DEBUG: setup classes='+setup.className+' ui classes='+ui.className+' cards='+builtinGrid.children.length+' setup display='+getComputedStyle(setup).display+' ui opacity='+getComputedStyle(ui).opacity);return}
-  startup.style.display='none';
+  if(!done){buildBuiltinGrid();renderSaved();showSetupPage('lists');triggerCardIn(builtinGrid,'.sc-card');dismissStartup();ui.classList.add('show');console.log('PVTV DEBUG: setup classes='+setup.className+' ui classes='+ui.className+' cards='+builtinGrid.children.length+' setup display='+getComputedStyle(setup).display+' ui opacity='+getComputedStyle(ui).opacity);return}
+  dismissStartup();
   setup.classList.add('off');
   ui.classList.add('show');
   const selBuiltin=gs(LS.SEL)||BUILTIN.map(p=>p.id);
