@@ -343,6 +343,10 @@ http://fa.imamhossaintv.com/live/ih1.m3u8
 http://ar.imamhossaintv.com/live/ih2.m3u8
 #EXTINF:-1 tvg-id="ImamHusseinTV3English.iq@SD" tvg-logo="https://i.imgur.com/emQRHQZ.png" group-title="Religious",Imam Hussein TV3 English (1080p)
 http://en.imamhossaintv.com/live/ih3.m3u8
+#EXTINF:-1 tvg-id="KTV.de@SD" tvg-logo="https://i.imgur.com/2Fhbmdk.png" group-title="Religious",K-TV (Germany) (1080p)
+https://a19bf41486254a3485a864c8b0c14fe1.msvdn.net/live/S28743697/LpD0q2aoyujI/playlist.m3u8
+#EXTINF:-1 tvg-id="KTVEnglish.de@SD" tvg-logo="https://i.imgur.com/CkC7nPS.png" group-title="Religious",K-TV English (1080p)
+https://hlspackager.akamaized.net/live/DB/0512_KTV_HB13_05/HLS/0512_KTV_HB13_05.m3u8
 #EXTINF:-1 tvg-id="LightChannel.de@SD" tvg-logo="https://i.imgur.com/0OmBlfE.png" group-title="Religious",Light Channel (Germany) (576p) [Not 24/7]
 http://streamer1.streamhost.org:1935/salive/lctvde/playlist.m3u8
 #EXTINF:-1 tvg-id="SophiaTV.de@SD" tvg-logo="https://i.imgur.com/1hNgHbB.png" group-title="Religious",Sophia TV (Germany) (720p)
